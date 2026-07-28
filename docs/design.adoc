@@ -1,0 +1,860 @@
+[plantuml]
+@startuml
+----
+               GitHub URL
+
+                     │
+
+             Clone Repository
+
+                     │
+
+         Repository Parser Agent
+
+                     │
+
+      -------------------------------
+      |             |               |
+      AST        Markdown       README
+      Parser      Parser        Parser
+      -------------------------------
+
+                     │
+
+          Intelligent Chunker
+
+                     │
+
+             Generate Embeddings
+
+                     │
+
+              Vector Database
+
+                     │
+
+            LangGraph RAG Agent
+
+                     │
+
+              User Questions
+
+
+              GitHub URL
+
+↓Step1: Git Clone Repository
+
+git clone
+
+↓
+
+Temporary folder
+
+RepoLoader
+
+clone_repo()
+
+↓
+
+local_path
+
+Step 2 Parse Repository
+
+.py
+
+.md
+
+.json
+
+.yaml
+
+Dockerfile
+
+requirements.txt
+
+package.json
+
+.ipynb
+
+sql
+
+java
+
+go
+
+js
+
+ts
+
+Step 3 Repository Understanding
+
+Collect metadata like:
+
+Directory tree
+
+Dependencies
+
+README
+
+Framework
+
+Languages
+
+Classes
+
+Functions
+
+Imports
+
+Entry points
+
+Configuration
+
+Tests
+
+Step 4 Smart Chunking
+
+This is where your chunking knowledge becomes valuable.
+
+Avoid fixed-size chunks.
+
+Instead:
+
+Python
+
+AST Chunking
+
+Class
+
+↓
+
+Methods
+
+↓
+
+Functions
+
+↓
+
+Docstrings
+
+
+This is an excellent LangGraph + RAG project because it solves a real problem developers have:
+
+> **"I found an interesting GitHub repository, but I don't want to spend two hours understanding the codebase."**
+
+Since I know you've already worked with:
+
+* LangGraph
+* RAG
+* Code chunking
+* AST parsing
+* Vector databases
+* Agentic workflows
+
+this project can become a strong portfolio piece.
+
+# Project Name
+
+**CodeLensAI**
+
+> Understand any GitHub repository through AI-powered RAG.
+
+Other options:
+
+* RepoLens
+* GitInsight AI
+* CodeNavigator
+* GitBrain
+* RepoGPT
+* CodeAtlas
+* GitLens AI (avoid due to Microsoft's GitLens extension)
+* CodeLensAI ✅
+
+---
+
+# What the user does
+
+```
+User
+
+↓
+Paste GitHub URL
+
+https://github.com/langchain-ai/langgraph
+```
+
+AI replies
+
+```
+Repository Summary
+
+Purpose:
+LangGraph is a framework for building stateful AI agents.
+
+Main Features
+-------------
+✓ Multi-agent orchestration
+✓ Persistent memory
+✓ Tool calling
+✓ Checkpointing
+
+Architecture
+-------------
+- graph.py
+- state.py
+- checkpoint.py
+- runtime.py
+
+Technologies
+-------------
+Python
+Pydantic
+LangChain
+
+Entry Point
+-----------
+langgraph/__init__.py
+
+Important Classes
+-----------------
+StateGraph
+CompiledGraph
+MemorySaver
+
+How execution flows
+-------------------
+main
+ ↓
+create graph
+ ↓
+compile
+ ↓
+invoke
+```
+
+This alone is already valuable.
+
+---
+
+# Then users can ask questions
+
+```
+What does StateGraph do?
+
+Explain graph.py
+
+Where is authentication handled?
+
+How does streaming work?
+
+Which file creates embeddings?
+
+Which class handles memory?
+
+Find all API endpoints
+
+Explain the execution flow
+```
+
+Everything is answered using RAG.
+
+---
+
+# Overall Architecture
+
+```
+               GitHub URL
+
+                     │
+
+             Clone Repository
+
+                     │
+
+         Repository Parser Agent
+
+                     │
+
+      -------------------------------
+      |             |               |
+      AST        Markdown       README
+      Parser      Parser        Parser
+      -------------------------------
+
+                     │
+
+          Intelligent Chunker
+
+                     │
+
+             Generate Embeddings
+
+                     │
+
+              Vector Database
+
+                     │
+
+            LangGraph RAG Agent
+
+                     │
+
+              User Questions
+```
+
+---
+
+# Step 1 Clone Repository
+
+```
+GitHub URL
+
+↓
+
+git clone
+
+↓
+
+Temporary folder
+```
+
+Python
+
+```python
+RepoLoader
+
+clone_repo()
+
+↓
+
+local_path
+```
+
+---
+
+# Step 2 Parse Repository
+
+Instead of treating everything as plain text, identify file types.
+
+```
+.py
+
+.md
+
+.json
+
+.yaml
+
+Dockerfile
+
+requirements.txt
+
+package.json
+
+.ipynb
+
+sql
+
+java
+
+go
+
+js
+
+ts
+```
+
+Each should have its own parser.
+
+---
+
+# Step 3 Repository Understanding
+
+Collect metadata like:
+
+```
+Directory tree
+
+Dependencies
+
+README
+
+Framework
+
+Languages
+
+Classes
+
+Functions
+
+Imports
+
+Entry points
+
+Configuration
+
+Tests
+```
+
+Example:
+
+```
+Repository
+
+├── app
+│   ├── api.py
+│   ├── auth.py
+│   └── service.py
+
+├── tests
+
+├── requirements.txt
+
+└── README.md
+```
+
+---
+
+# Step 4 Smart Chunking
+
+This is where your chunking knowledge becomes valuable.
+
+Avoid fixed-size chunks.
+
+Instead:
+
+### Python
+
+AST Chunking
+
+```
+Class
+
+↓
+
+Methods
+
+↓
+
+Functions
+
+↓
+
+Docstrings
+```
+
+Example
+
+```
+AuthenticationService
+
+chunk
+
+------------
+
+login()
+
+logout()
+
+validate_token()
+
+refresh_token()
+```
+
+---
+
+### Markdown
+
+Section chunking
+
+```
+#
+
+##
+
+###
+```
+
+---
+
+### JSON
+
+Object chunking
+
+---
+
+### YAML
+
+Key-value chunking
+
+---
+
+### SQL
+
+One query = one chunk
+
+---
+
+### Notebook
+
+Each cell = one chunk
+
+---
+
+# Step 5 Rich Metadata
+
+Every chunk should include metadata like:
+
+```json
+{
+ "file":"auth.py",
+ "class":"AuthenticationService",
+ "function":"login",
+ "language":"python",
+ "imports":["jwt","bcrypt"],
+ "repo":"LangGraph",
+ "path":"src/auth.py"
+}
+```
+
+This greatly improves retrieval quality.
+
+---
+
+# Step 6 Embeddings
+
+Store:
+
+```
+Chunk text
+
++
+
+Metadata
+
+↓
+
+Qdrant
+
+or
+
+Chroma
+
+or
+
+FAISS
+```
+
+---
+
+# Step 7 LangGraph Workflow
+
+```
+User Question
+
+↓
+
+Query Rewriter
+
+↓
+
+Retriever
+
+↓
+
+Reranker
+
+↓
+
+LLM
+
+↓
+
+Answer
+
+↓
+
+Memory
+```
+
+---
+
+# Better Workflow
+
+```
+User
+
+↓
+
+Intent Detection
+
+↓
+
+Need Summary?
+
+Need Code?
+
+Need Architecture?
+
+Need Flow?
+
+↓
+
+Retriever
+
+↓
+
+Answer
+```
+
+---
+
+# Interesting Agents
+
+## Repository Analyzer
+
+Runs only once.
+
+Produces:
+
+```
+Languages
+
+Framework
+
+Architecture
+
+Dependencies
+
+Entry Points
+
+Modules
+
+```
+
+---
+
+## Code Retrieval Agent
+
+Finds relevant code.
+
+---
+
+## Architecture Agent
+
+Explains relationships.
+
+---
+
+## Dependency Agent
+
+Explains imports.
+
+---
+
+## Flow Agent
+
+Explains execution.
+
+---
+
+## Documentation Agent
+
+Uses README and comments.
+
+---
+
+# Vector Metadata Example
+
+```python
+{
+ "file":"graph.py",
+
+ "type":"class",
+
+ "name":"StateGraph",
+
+ "parent":"langgraph",
+
+ "language":"python",
+
+ "repo":"langgraph",
+
+ "path":"langgraph/graph.py"
+}
+```
+
+---
+
+# Example Queries
+
+### Explain repository
+
+Returns repository summary.
+
+---
+
+### Explain this file
+
+Returns
+
+```
+Purpose
+
+Classes
+
+Functions
+
+Dependencies
+```
+
+---
+
+### Explain execution flow
+
+Returns
+
+```
+main.py
+
+↓
+
+load config
+
+↓
+
+initialize graph
+
+↓
+
+compile
+
+↓
+
+execute
+```
+
+---
+
+### Find authentication
+
+Retriever filters
+
+```
+auth
+
+jwt
+
+token
+
+oauth
+```
+
+---
+
+### Find API routes
+
+Looks for
+
+```
+FastAPI
+
+Flask
+
+Django
+
+APIRouter
+
+@app.get
+```
+
+---
+
+### Find database
+
+Looks for
+
+```
+SQLAlchemy
+
+Mongo
+
+Firestore
+
+Redis
+
+Postgres
+```
+
+---
+
+# Nice UI
+
+```
+┌──────────────────────────────┐
+
+ GitHub URL
+
+[Analyze]
+
+──────────────────────────────
+
+Repository Summary
+
+Architecture
+
+Files
+
+Classes
+
+Functions
+
+Dependencies
+
+──────────────────────────────
+
+Ask
+
+"What does graph.py do?"
+
+──────────────────────────────
+
+Answer
+```
+
+---
+
+# Future Enhancements
+
+Instead of only answering questions, the system can expose specialized capabilities:
+
+* **Code Flow Visualization:** Generate call graphs and execution paths.
+* **Architecture Diagrams:** Create component and module dependency diagrams.
+* **Repository Comparison:** Compare two repositories and highlight architectural or implementation differences.
+* **API Discovery:** Automatically identify REST, GraphQL, or gRPC endpoints.
+* **Security Review:** Flag hardcoded secrets, insecure patterns, or risky dependencies.
+* **Test Coverage Insights:** Identify modules lacking tests and summarize the testing strategy.
+* **Code Modernization:** Suggest refactoring opportunities or migration steps (e.g., Python 3.9 → 3.12).
+* **Natural Language to Code Navigation:** "Show me where retries are implemented" or "Find all caching logic."
+
+## Recommended Tech Stack
+
+| Component      | Recommendation                                                    |
+| -------------- | ----------------------------------------------------------------- |
+| Workflow       | LangGraph                                                         |
+| LLM            | GPT-5.5 or Claude Sonnet                                          |
+| Embeddings     | OpenAI `text-embedding-3-large` or `bge-large-en-v1.5`            |
+| Vector DB      | Qdrant                                                            |
+| Git Operations | GitPython                                                         |
+| Parsing        | `tree-sitter` (multi-language) with Python `ast` where applicable |
+| Retrieval      | Hybrid search (dense embeddings + BM25) with metadata filtering   |
+| Reranking      | Cross-encoder reranker (e.g., BAAI BGE Reranker)                  |
+| Frontend       | Streamlit or Next.js                                              |
+| Backend        | FastAPI                                                           |
+
+## Why this stands out
+
+Unlike a generic "chat with your code" application, **CodeLensAI** combines repository-aware parsing, semantic code chunking, metadata-rich indexing, and an agentic retrieval workflow. The result is an assistant that understands *how a project is structured and how it works*, rather than simply retrieving similar text.
+
+Given your background in LangGraph, chunking strategies, and RAG, this project also naturally showcases advanced concepts such as AST-based chunking, hierarchical retrieval, metadata filtering, and multi-agent orchestration—all of which make it a strong portfolio project for modern AI engineering roles.
