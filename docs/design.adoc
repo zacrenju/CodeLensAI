@@ -858,3 +858,60 @@ Instead of only answering questions, the system can expose specialized capabilit
 Unlike a generic "chat with your code" application, **CodeLensAI** combines repository-aware parsing, semantic code chunking, metadata-rich indexing, and an agentic retrieval workflow. The result is an assistant that understands *how a project is structured and how it works*, rather than simply retrieving similar text.
 
 Given your background in LangGraph, chunking strategies, and RAG, this project also naturally showcases advanced concepts such as AST-based chunking, hierarchical retrieval, metadata filtering, and multi-agent orchestration—all of which make it a strong portfolio project for modern AI engineering roles.
+                    User Question
+                         │
+                         ▼
+                  ┌─────────────┐
+                  │   LangGraph │
+                  │    Agent    │
+                  └──────┬──────┘
+                         │
+             ┌───────────┼───────────┐
+             ▼           ▼           ▼
+        Repository    Code Search   File
+         Explorer     / Retrieval   Reader
+             │           │           │
+             └───────────┼───────────┘
+                         ▼
+                   Code Context
+                         │
+                         ▼
+                    LLM Answer
+
+
+
+                    MVP1 
+                    GitHub URL
+    │
+    ▼
+Repository Loader
+    │
+    ▼
+Repository Parser
+    │
+    ├── Python AST
+    ├── Markdown
+    ├── JSON/YAML
+    └── Plain text / config
+    │
+    ▼
+Smart Code Chunker
+    │
+    ▼
+Metadata-rich Documents
+    │
+    ▼
+Embeddings
+    │
+    ▼
+Qdrant
+    │
+    ▼
+LangGraph RAG Agent
+    │
+    ├── Retrieve
+    ├── Rerank (later)
+    └── Answer
+    │
+    ▼
+CLI
